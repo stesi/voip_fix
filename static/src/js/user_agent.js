@@ -1,17 +1,12 @@
-
 import { patch } from "@web/core/utils/patch";
-import { UserAgent } from "@voip/core/user_agent_service";
+import { UserAgent } from "@voip/core/web/user_agent";
 
 patch(UserAgent.prototype, {
-   get sipJsUserAgentConfig() {
-    var options = super.sipJsUserAgentConfig;
-
-    if (this.voip.webSocketUrl && this.voip.webSocketUrl.includes("wss://")) {
-        if (!options.contactParams) {
-            options.contactParams = {};
+    get sipJsUserAgentConfig() {
+        const options = super.sipJsUserAgentConfig;
+        if (this.voip.config.webSocketUrl?.includes("wss://")) {
+            options.contactParams = { ...(options.contactParams || {}), transport: "wss" };
         }
-          options.contactParams.transport = "wss";
-    }
-    return options
-}
+        return options;
+    },
 });

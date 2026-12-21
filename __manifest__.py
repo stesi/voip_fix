@@ -1,27 +1,18 @@
 # -*- coding: utf-8 -*-
+# STeSI Consulting - Francesco Moccia
+# License OPL-1 (https://www.odoo.com/documentation/user/20.0/legal/licenses/licenses.html).
 {
-    'name': "Voip fix wss",
-
-
-
-    'author': "Stesi consulting srl",
-    'website': "http://www.stesi.consulting",
-
+    'name': "VoIP Fix WSS",
+    'summary': "Use the wss transport in the SIP contact when the VoIP WebSocket URL is secure",
     'license': 'OPL-1',
-
-    'category': 'Uncategorized',
-    'version': '19.0.0.1',
-
-    # any module necessary for this one to work correctly
-    'depends': ['base','voip'],
-
-  "assets": {
-        "web.assets_backend": [
-            "voip_fix/static/src/js/*"
+    'author': "STeSI Consulting",
+    'website': "https://github.com/stesi/voip_fix",
+    'category': 'Productivity/VOIP',
+    'version': '20.0.1.0.0',
+    'depends': ['voip'],
+    'assets': {
+        'web.assets_backend': [
+            'voip_fix/static/src/js/*',
         ],
     },
-    # only loaded in demonstration mode
-    'demo': [
-
-    ],
 }

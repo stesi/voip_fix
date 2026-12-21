@@ -1,0 +1,14 @@
+<section style="padding:24px;font-family:Arial,Helvetica,sans-serif;color:#333;">
+<h1 style="color:#F1972B;font-weight:700;">VoIP Fix WSS</h1>
+<p style="font-size:16px;">Makes the Odoo VoIP softphone reachable on PBXs served over a secure WebSocket (wss://).</p>
+<h2 style="color:#F1972B;font-weight:700;margin-top:24px;">Features</h2><ul>
+<li style="margin-bottom:6px;">When the VoIP WebSocket URL starts with wss://, the SIP contact header advertises the wss transport instead of ws, so incoming calls reach the browser softphone.</li>
+</ul>
+<h2 style="color:#F1972B;font-weight:700;margin-top:24px;">Configuration</h2><ul>
+<li style="margin-bottom:6px;">Set the PBX WebSocket URL (wss://...) in Settings &gt; Discuss &gt; VoIP.</li>
+</ul>
+<h2 style="color:#F1972B;font-weight:700;margin-top:24px;">Changelog</h2><ul>
+<li style="margin-bottom:6px;"><b>20.0.1.0.0</b>: Migration to Odoo 20.0: patch moved to @voip/core/web/user_agent, WebSocket URL read from voip.config.</li>
+</ul>
+<p style="margin-top:32px;border-top:2px solid #F1972B;padding-top:12px;">Developed by <a href="https://www.stesi.consulting" style="color:#F1972B;font-weight:700;">STeSI Consulting</a></p>
+</section>
